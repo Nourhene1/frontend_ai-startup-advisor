@@ -1,0 +1,72 @@
+@import "tailwindcss";
+
+:root {
+  /* Encre profonde — fond principal, ambiance "war-room" stratégique */
+  --color-ink: #15171c;
+  --color-ink-soft: #1d2026;
+  --color-ink-line: #2a2e37;
+
+  /* Papier — surfaces cards façon canvas BMC physique */
+  --color-paper: #f3efe6;
+  --color-paper-dim: #e7e1d3;
+
+  /* Texte */
+  --color-text-primary: #f3efe6;
+  --color-text-muted: #9a9fab;
+  --color-text-on-paper: #1a1a2e;
+  --color-text-on-paper-muted: #5c5a4f;
+
+  /* Accent unique : vert sauge — "viable / validé" */
+  --color-sage: #7fa887;
+  --color-sage-bright: #9bc4a3;
+
+  /* Sévérité des risques */
+  --color-risk-low: #7fa887;
+  --color-risk-medium: #d4a24c;
+  --color-risk-high: #c44536;
+  --color-risk-critical: #8f2d22;
+}
+
+@theme inline {
+  --color-ink: var(--color-ink);
+  --color-ink-soft: var(--color-ink-soft);
+  --color-ink-line: var(--color-ink-line);
+  --color-paper: var(--color-paper);
+  --color-paper-dim: var(--color-paper-dim);
+  --color-text-primary: var(--color-text-primary);
+  --color-text-muted: var(--color-text-muted);
+  --color-text-on-paper: var(--color-text-on-paper);
+  --color-text-on-paper-muted: var(--color-text-on-paper-muted);
+  --color-sage: var(--color-sage);
+  --color-sage-bright: var(--color-sage-bright);
+  --color-risk-low: var(--color-risk-low);
+  --color-risk-medium: var(--color-risk-medium);
+  --color-risk-high: var(--color-risk-high);
+  --color-risk-critical: var(--color-risk-critical);
+
+  --font-display: var(--font-fraunces);
+  --font-body: var(--font-plex-sans);
+  --font-mono: var(--font-plex-mono);
+}
+
+body {
+  background: var(--color-ink);
+  color: var(--color-text-primary);
+  font-family: var(--font-body);
+}
+
+/* Texture papier très subtile pour les cards BMC — évite le "flat design" générique */
+.paper-texture {
+  background-image:
+    radial-gradient(circle at 1px 1px, rgba(26, 26, 46, 0.04) 1px, transparent 0);
+  background-size: 14px 14px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
